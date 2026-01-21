@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VamosEnem - Organize seus estudos</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <body>
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="container">
+        <h1 class="logo">📚 VamosEnem</h1>
+        <p class="subtitle">Organize seus estudos e conquiste sua aprovação!</p>
+      </div>
+    </header>
+
+    <!-- Frase Motivacional -->
+    <section class="motivacional">
+      <div class="container">
+        <p id="fraseMotivacional" class="frase"></p>
+      </div>
+    </section>
+
+    <!-- Contador de dias para o ENEM -->
+    <section class="contador">
+      <div class="container">
+        <div class="contador-box">
+          <span class="contador-numero" id="diasRestantes">0</span>
+          <span class="contador-texto">dias para o ENEM 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Container Principal -->
+    <main class="main-container">
+      <div class="container">
+
+        <!-- Seção 1: Disponibilidade -->
+        <section class="secao" id="disponibilidade">
+          <h2 class="secao-titulo">⏰ Sua Disponibilidade</h2>
+          <div class="card">
+            <form id="formDisponibilidade">
+              <div class="form-group">
+                <label>Quando você pode estudar?</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="turno" value="manha" id="turnoManha">
+                    <span>Manhã</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="turno" value="tarde" id="turnoTarde">
+                    <span>Tarde</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="turno" value="noite" id="turnoNoite">
+                    <span>Noite</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="horarioInicio">Horário Inicial</label>
+                  <input type="time" id="horarioInicio" required>
+                </div>
+                <div class="form-group">
+                  <label for="horarioFim">Horário Final</label>
+                  <input type="time" id="horarioFim" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Salvar Disponibilidade</button>
+            </form>
+
+            <div id="disponibilidadeSalva" class="disponibilidade-info" style="display: none;">
+              <h3>✅ Disponibilidade Configurada</h3>
+              <p id="infoDisponibilidade"></p>
+              <button id="btnEditarDisponibilidade" class="btn btn-secondary">Editar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 2: Planejamento -->
+        <section class="secao" id="planejamento">
+          <h2 class="secao-titulo">📅 Planejamento de Estudos</h2>
+          <div class="card">
+            <form id="formPlanejamento">
+              <div class="form-group">
+                <label for="dataEstudo">Data</label>
+                <input type="date" id="dataEstudo" required>
+              </div>
+
+              <div class="form-group">
+                <label for="materia">Matéria</label>
+                <select id="materia" required>
+                  <option value="">Selecione a matéria</option>
+                  <option value="Matemática">Matemática</option>
+                  <option value="Linguagens">Linguagens</option>
+                  <option value="Ciências Humanas">Ciências Humanas</option>
+                  <option value="Ciências da Natureza">Ciências da Natureza</option>
+                  <option value="Redação">Redação</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="assunto">Assunto Específico</label>
+                <input type="text" id="assunto" placeholder="Ex: Função do 1º grau" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="horarioEstudoInicio">Início</label>
+                  <input type="time" id="horarioEstudoInicio" required>
+                </div>
+                <div class="form-group">
+                  <label for="horarioEstudoFim">Fim</label>
+                  <input type="time" id="horarioEstudoFim" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Adicionar ao Planejamento</button>
+            </form>
+          </div>
+
+          <!-- Lista de Planejamentos -->
+          <div class="card">
+            <h3>📋 Seus Planejamentos</h3>
+            <div id="listaPlanejamentos" class="lista-planejamentos">
+              <p class="texto-vazio">Nenhum planejamento cadastrado ainda.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 3: Redação -->
+        <section class="secao" id="redacao">
+          <h2 class="secao-titulo">✍️ Redação</h2>
+          <div class="card">
+            <form id="formRedacao">
+              <div class="form-group">
+                <label for="dataRedacao">Data para Redação</label>
+                <input type="date" id="dataRedacao" required>
+              </div>
+
+              <div class="form-group">
+                <label for="temaRedacao">Tema da Redação</label>
+                <select id="temaRedacao" required>
+                  <option value="">Selecione um tema</option>
+                </select>
+                <button type="button" id="btnTemaAleatorio" class="btn btn-secondary btn-small">🎲 Tema Aleatório</button>
+              </div>
+
+              <div class="form-group">
+                <label for="observacoesRedacao">Observações</label>
+                <textarea id="observacoesRedacao" rows="3" placeholder="Ex: escrever rascunho, corrigir, reescrever"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Adicionar Redação</button>
+            </form>
+          </div>
+
+          <!-- Lista de Redações -->
+          <div class="card">
+            <h3>📝 Redações Planejadas</h3>
+            <div id="listaRedacoes" class="lista-redacoes">
+              <p class="texto-vazio">Nenhuma redação planejada ainda.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="container">
+        <p>Desenvolvido por <a href="https://instagram.com/jeffinvfx" target="_blank">@jeffinvfx</a></p>
+        <p>VamosEnem © 2025 - Rumo à aprovação! 🎯</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
